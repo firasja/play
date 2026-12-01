@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="هل أنت مدمن ساعات؟ لعبة قصيرة من وقّتها | Are you a watch addict? A short game by Waggitha">
+<link rel="icon" href="img/logo.svg">
+<title>مدمن ساعات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+html,body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* VOICE occasion, quiet-luxury Waggitha
+   IDEA a short "are you a watch addict?" lobby: pick a headline, or skip to the shop
+   PICTURE the four headlines themselves, coloured along one journey ramp
+   COLOUR ivory ground, midnight ink, ramp steel blue > sage > amber > rust
+   TYPE DG Kufi display + Noto Kufi Arabic text
+   LAYOUT centred logo, right-aligned title, headlines stacked, skip button under them (option A) */
+@font-face{font-family:DG;src:url(fonts/DGKufi.ttf)}
+@font-face{font-family:NK;font-weight:400;src:url(fonts/NotoKufiArabic-400.ttf)}
+@font-face{font-family:NK;font-weight:600;src:url(fonts/NotoKufiArabic-600.ttf)}
+:root{color-scheme:light;--bg:#F5F1EC;--ink:#131E3E;--mute:#5b6480;--td:#9C8270;--ln:#DDD3C8}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.65 NK,"Noto Kufi Arabic",Tahoma,sans-serif;overflow-x:clip;margin:0}
+.rv{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:#E9E3DB;font-size:13.5px;color:var(--mute)}
+.rv button{all:unset;cursor:pointer;padding:4px 14px;border-radius:999px;border:1px solid #cfc5ba;font-size:13.5px}
+.rv button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{max-width:620px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
+.logo{display:block;height:44px;margin:0 auto}
+h1{font-family:DG,NK,sans-serif;font-weight:normal;font-size:clamp(36px,7vw,54px);line-height:1.25;margin:34px 0 8px}
+.lead{font-size:17px;color:var(--mute);margin:0}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.h{all:unset;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:20px;background:var(--t);border:1.5px solid transparent;transition:border-color .2s,transform .2s}
+.h:hover,.h:focus-visible{border-color:var(--c);transform:translateX(-3px)}
+.h .n{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;font-weight:600}
+.h b{font-family:DG,NK,sans-serif;font-weight:normal;font-size:clamp(20px,4.2vw,27px);line-height:1.3;flex:1}
+.h i{font-style:normal;font-size:22px;color:var(--c)}
+.or{display:flex;align-items:center;gap:14px;color:var(--td);font-size:14px;margin:30px 0 16px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--ln)}
+.btn{display:flex;justify-content:center;align-items:center;gap:10px;text-decoration:none;border-radius:999px;padding:15px 26px;font-weight:600;font-size:17px;cursor:pointer;border:1.5px solid var(--ink);color:var(--ink);background:transparent;font-family:inherit;width:100%}
+.btn.pri{background:var(--ink);color:#fff}
+.btn small{font-weight:400;font-size:14px;opacity:.75}
+.code{margin-top:16px;text-align:center;color:var(--td);font-size:14px}
+.code b{color:var(--ink);letter-spacing:.04em}
+/* option B */
+.intro{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.back2{all:unset;cursor:pointer;color:var(--mute);font-size:14.5px;margin-top:22px;display:block;text-align:center;text-decoration:underline;text-underline-offset:4px}
+/* option C */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.tiles .h{flex-direction:column;align-items:flex-start;gap:22px;padding:22px 20px;min-height:170px}
+.tiles .h:hover{transform:translateY(-3px)}
+.tiles .h i{display:none}
+.dock{position:sticky;bottom:0;margin-top:26px;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
+/* viewer */
+.view{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5}
+.bar{position:sticky;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px max(4vw,16px);padding-top:calc(10px + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln);z-index:2}
+.bar .l{justify-self:start}.bar .r{justify-self:end}
+.ghost{all:unset;cursor:pointer;font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.ghost:hover{background:#ebe4dc}
+.shopsm{text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
+.dots{display:flex;gap:7px}
+.dots button{all:unset;cursor:pointer;width:12px;height:12px;border-radius:50%;background:var(--ln)}
+.shotw{position:relative;max-width:640px;margin:0 auto}
+.shot{display:block;width:100%}
+.hot{position:absolute;left:0;right:0;bottom:0;display:block}
+.end{max-width:520px;margin:0 auto;padding:26px 16px 60px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:420px){.tiles{grid-template-columns:minmax(0,1fr)}.tiles .h{min-height:0;flex-direction:row;align-items:center}}
+@media(prefers-reduced-motion:reduce){.h{transition:none}}
+@font-face{font-family:OF;font-weight:400;src:url(fonts/Outfit-400.ttf)}
+@font-face{font-family:OF;font-weight:500;src:url(fonts/Outfit-500.ttf)}
+@font-face{font-family:OF;font-weight:600;src:url(fonts/Outfit-600.ttf)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.hd .logo{grid-column:2;grid-row:1}
+.lang{grid-column:3;justify-self:end;all:unset;cursor:pointer;grid-column:3;justify-self:end;border:1.5px solid var(--ln);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.lang:hover{border-color:var(--ink)}
+.lang:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#app[lang=en]{font-family:OF,system-ui,sans-serif}
+#app[lang=en] h1,#app[lang=en] .h b{font-family:OF,sans-serif;font-weight:500;letter-spacing:-.02em}
+#app[lang=en] h1{line-height:1.1}
+#app[lang=en] .h:hover{transform:translateX(3px)}
+#app[lang=ar] .lang{font-family:OF,sans-serif}
+.snd{all:unset;cursor:pointer;grid-column:1;grid-row:1;justify-self:start;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ln);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.snd:hover{border-color:var(--ink)}
+.snd .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.snd .eq i{display:block;width:3px;height:4px;background:var(--ink);border-radius:2px}
+.snd[aria-pressed=true] .eq i{animation:eq 1s ease-in-out infinite}
+.snd[aria-pressed=true] .eq i:nth-child(2){animation-delay:.2s}.snd[aria-pressed=true] .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:12px}}
+@media(prefers-reduced-motion:reduce){.snd .eq i{animation:none!important}}
+#app[lang=en] .lang{font-family:NK,sans-serif}
+</style>
+</head><body>
+
+<div id="app" dir="rtl" lang="ar">
+
+<main class="wrap">
+  <div class="hd"><button class="snd" id="snd" aria-pressed="false"></button><img class="logo" src="img/logo.svg" alt="Waggitha وقّتها"><button class="lang" id="lang"></button></div>
+  <h1 id="h1"></h1>
+  <p class="lead" id="lead"></p>
+  <div id="body"></div>
+</main>
+
+<section class="view" id="view" hidden>
+  <div class="bar"><button class="ghost l" id="back"></button><div class="dots" id="dots"></div><a class="shopsm r" id="shopsm"></a></div>
+  <div class="shotw"><img class="shot" id="shot" alt=""><a class="hot" id="hot" aria-label="shop"></a></div>
+  <div class="end">
+    <a class="btn pri" id="shopbig"></a>
+    <button class="btn" id="next"></button>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const C=[['#4E9AA6','#DAE3E1'],['#8F9A6A','#E7E5D9'],['#D3843F','#F1E1D3'],['#B9573A','#EBD8D0']];
+const ID=['map','gauge','clinic','receipt'];
+const HOT={c1:.7135,c2:.7261,c3:.7111,c5:.6969,e1:.7376,e2:.7514,e3:.7425,e5:.7003};
+const L={
+ ar:{dir:'rtl',url:'https://waggitha.com/ar',sw:'English',on:'الموسيقى',h1:'هل أنت مدمن ساعات؟',lead:'اختر عنوان وشوف حالتك في أقل من دقيقة.',or:'أو',skip:'تخطَّ إلى المتجر',code:'أول طلب؟ خصم ١٠٪ بكود',back:'→ العناوين',shop:'المتجر',shopbig:'تسوّق من وقّتها',next:'العنوان التالي: ',arrow:'←',N:['١','٢','٣','٤'],
+  h:['خريطة الإدمان','مؤشر وضع الهوس','تشخيص الحالة الصحية','فاتورة توضيحية شاملة'],img:['c1','c2','c3','c5'],title:'مدمن ساعات؟ | وقّتها'},
+ en:{dir:'ltr',url:'https://waggitha.com/en',sw:'العربية',on:'Music',h1:'Are you a watch addict?',lead:'Pick a headline and find out where you stand in under a minute.',or:'or',skip:'Skip to the shop',code:'First order? 10% off with',back:'← Headlines',shop:'Shop',shopbig:'Shop Waggitha',next:'Next: ',arrow:'→',N:['1','2','3','4'],
+  h:['The addiction map','The obsession gauge','The health diagnosis','The fully itemised receipt'],img:['e1','e2','e3','e5'],title:'Watch addict? | Waggitha'}};
+const $=id=>document.getElementById(id);
+let lg='ar';
+try{const v=localStorage.getItem('wa-lang');if(v==='en'||v==='ar')lg=v}catch(e){}
+let cur=-1;
+function render(){
+  const t=L[lg],app=$('app');
+  app.dir=t.dir;app.lang=lg;document.documentElement.lang=lg;document.title=t.title;
+  $('lang').textContent=t.sw;$('lang').setAttribute('aria-label',lg==='ar'?'Switch to English':'التبديل إلى العربية');
+  $('snd').innerHTML='<span class="eq"><i></i><i></i><i></i></span>'+t.on;$('h1').textContent=t.h1;$('lead').textContent=t.lead;
+  $('body').innerHTML='<div class="list">'+ID.map((id,i)=>`<button class="h" data-id="${id}" style="--c:${C[i][0]};--t:${C[i][1]}"><span class="n">${t.N[i]}</span><b>${t.h[i]}</b><i>${t.arrow}</i></button>`).join('')+'</div>'
+   +`<div class="or">${t.or}</div><a class="btn" href="${t.url}">${t.skip}</a><p class="code">${t.code} <b>WELCOME10</b></p>`;
+  $('back').textContent=t.back;$('shopsm').textContent=t.shop;$('shopsm').href=t.url;$('shopbig').textContent=t.shopbig;$('shopbig').href=t.url;
+  $('dots').innerHTML=ID.map((id,i)=>`<button data-id="${id}" aria-label="${t.h[i]}"></button>`).join('');
+  if(cur>=0)show(ID[cur]);
+}
+function show(id){
+  const i=ID.indexOf(id),t=L[lg];
+  if(i<0){$('view').hidden=true;cur=-1;return}
+  cur=i;$('shot').src='img/'+t.img[i]+'.jpg';$('shot').alt=t.h[i];$('hot').style.top=(HOT[t.img[i]]*100)+'%';$('hot').href=t.url;$('hot').setAttribute('aria-label',t.shopbig);
+  $('dots').querySelectorAll('button').forEach((b,k)=>b.style.background=k===i?C[i][0]:'');
+  $('next').textContent=t.next+t.h[(i+1)%4];
+  $('view').hidden=false;$('view').scrollTop=0;
+}
+function go(id){if(id)location.hash=id;else history.replaceState(null,'',location.pathname+location.search);show(id)}
+$('lang').onclick=()=>{lg=lg==='ar'?'en':'ar';try{localStorage.setItem('wa-lang',lg)}catch(e){}render()};
+$('body').addEventListener('click',e=>{const b=e.target.closest('.h');if(b)go(b.dataset.id)});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)});
+$('back').onclick=()=>go('');
+$('next').onclick=()=>go(ID[(cur+1)%4]);
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+addEventListener('keydown',e=>{if(e.key==='Escape')go('')});
+/* lobby music: soft jazz chords + a quiet watch tick, synthesised (no recording) */
+let ac=null,master=null,timer=null,on=false,muted=false,step=0;
+const CH=[[48,55,59,64,67],[45,52,55,60,64],[50,57,60,65,69],[43,50,53,59,62]];
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function note(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function tick(t,v){const b=ac.createBuffer(1,ac.sampleRate*.02,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,8);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='highpass';f.frequency.value=3000;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(master);s.start(t)}
+function bar(t){const c=CH[step%4];c.forEach((m,i)=>note(hz(m),t+i*.035,3.4,i?.05:.07,'triangle'));note(hz(c[0]-12),t,3.2,.09,'sine');
+ const mel=[c[4]+12,c[3]+12,c[2]+12,c[4]+12];[0,1.2,2.4].forEach((o,k)=>{if((step+k)%3!==2)note(hz(mel[(step+k)%4]),t+o,1.1,.025,'sine')});
+ for(let k=0;k<8;k++)tick(t+k*.5,k%2?.05:.08);step++}
+function loop(){const t=ac.currentTime+.05;bar(t);timer=setTimeout(loop,4000)}
+function startMusic(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;master.gain.value=0;master.connect(lp);lp.connect(ac.destination)}
+ ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(.6,ac.currentTime+1.5);if(!timer)loop();on=true;$('snd').setAttribute('aria-pressed','true')}catch(e){}}
+function stopMusic(){if(!ac)return;master.gain.linearRampToValueAtTime(0,ac.currentTime+.6);clearTimeout(timer);timer=null;on=false;$('snd').setAttribute('aria-pressed','false')}
+$('snd').onclick=e=>{e.stopPropagation();if(on){stopMusic();muted=true}else{muted=false;startMusic()}};
+document.addEventListener('pointerdown',e=>{if(!on&&!muted&&!e.target.closest('#snd'))startMusic()},{once:true});
+render();show(location.hash.slice(1));
+}
+</script>
+
+</body></html>
